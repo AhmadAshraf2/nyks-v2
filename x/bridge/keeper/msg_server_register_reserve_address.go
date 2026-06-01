@@ -39,6 +39,10 @@ func (k msgServer) RegisterReserveAddress(goCtx context.Context, msg *types.MsgR
 		return nil, errSettingRes
 	}
 
+	if err := k.VoltKeeper.UpdateFragmentReserves(ctx, msg.FragmentId, reserveId); err != nil {
+		return nil, err
+	}
+
 	ctx.EventManager().EmitTypedEvent(
 		&types.EventRegisterReserveAddress{
 			Message:       "MsgRegisterReserveAddress",

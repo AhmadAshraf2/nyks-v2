@@ -46,4 +46,5 @@ type VoltKeeper interface {
 	CheckBtcReserveExists(ctx context.Context, reserveId uint64) bool
 	RegisterNewFragment(ctx context.Context, judgeAddress sdk.AccAddress, threshold uint64, applicationFee uint64, numOfSigners uint64, fragmentFeeBips uint64, arbitraryData string) (uint64, error)
 	SetNewSweepProposalReceived(ctx context.Context, reserveId uint64, roundId uint64)
+	UpdateFragmentReserves(ctx context.Context, fragmentId uint64, reserveId uint64) error
 }
