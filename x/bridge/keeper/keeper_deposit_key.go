@@ -12,9 +12,10 @@ import (
 	"twilight-project/nyks/x/bridge/types"
 )
 
-func (k Keeper) SetReserveAddressForJudge(ctx context.Context, judgeAddress sdk.AccAddress, reserveScript types.BtcScript, reserveAddress types.BtcAddress) {
+func (k Keeper) SetReserveAddressForJudge(ctx context.Context, judgeAddress sdk.AccAddress, reserveScript types.BtcScript, reserveAddress types.BtcAddress, fragmentId uint64) {
 	store := k.KVStore(ctx)
 	regRes := &types.MsgRegisterReserveAddress{
+		FragmentId:     fragmentId,
 		ReserveScript:  reserveScript.BtcScript,
 		ReserveAddress: reserveAddress.BtcAddress,
 		JudgeAddress:   judgeAddress.String(),

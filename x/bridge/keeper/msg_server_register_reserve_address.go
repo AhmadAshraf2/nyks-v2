@@ -32,7 +32,7 @@ func (k msgServer) RegisterReserveAddress(goCtx context.Context, msg *types.MsgR
 		return nil, types.ErrInvalid.Wrap(e3.Error())
 	}
 
-	k.SetReserveAddressForJudge(ctx, judgeAddress, *reserveScript, *reserveAddress)
+	k.SetReserveAddressForJudge(ctx, judgeAddress, *reserveScript, *reserveAddress, msg.FragmentId)
 
 	reserveId, errSettingRes := k.VoltKeeper.RegisterNewBtcReserve(ctx, judgeAddress, reserveAddress.BtcAddress)
 	if errSettingRes != nil {
