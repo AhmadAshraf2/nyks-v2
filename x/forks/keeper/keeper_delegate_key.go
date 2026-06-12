@@ -22,42 +22,141 @@ func (k Keeper) SetDelegateAddresses(ctx sdk.Context, msg *types.MsgSetDelegateA
 	store := k.KVStore(ctx)
 	key := types.GetValidatorKey(val)
 
+	// If updating, remove old reverse indexes first
 	bz := store.Get(key)
-	if bz == nil {
-		bz := k.cdc.MustMarshal(msg)
-		store.Set(key, bz)
-	} else {
-		var existingMsg types.MsgSetDelegateAddresses
-		k.cdc.MustUnmarshal(bz, &existingMsg)
+	if bz != nil {
+		var old types.MsgSetDelegateAddresses
+		k.cdc.MustUnmarshal(bz, &old)
+		k.deleteHotKeyIndexes(ctx, &old)
+	}
 
-		existingMsg.BtcOracleAddress = msg.BtcOracleAddress
+	// Merge: on update, only overwrite non-empty fields
+	if bz != nil {
+		var existing types.MsgSetDelegateAddresses
+		k.cdc.MustUnmarshal(bz, &existing)
+
+		existing.BtcOracleAddress = msg.BtcOracleAddress
 		if msg.BtcPublicKey != "" {
-			existingMsg.BtcPublicKey = msg.BtcPublicKey
+			existing.BtcPublicKey = msg.BtcPublicKey
 		}
 		if msg.ZkOracleAddress != "" {
-			existingMsg.ZkOracleAddress = msg.ZkOracleAddress
+			existing.ZkOracleAddress = msg.ZkOracleAddress
 		}
-
-		bz := k.cdc.MustMarshal(&existingMsg)
-		store.Set(key, bz)
+		if msg.JudgeAddress != "" {
+			existing.JudgeAddress = msg.JudgeAddress
+		}
+		if msg.BtcSignerAddress != "" {
+			existing.BtcSignerAddress = msg.BtcSignerAddress
+		}
+		msg = &existing
 	}
+
+	store.Set(key, k.cdc.MustMarshal(msg))
+
+	// Write reverse indexes for all non-empty hot key fields
+	k.writeHotKeyIndexes(ctx, val, msg)
 
 	return nil
 }
 
-func (k Keeper) GetDelegateAddresses(ctx sdk.Context, orchestratorAddress sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+func (k Keeper) deleteHotKeyIndexes(ctx sdk.Context, msg *types.MsgSetDelegateAddresses) {
 	store := k.KVStore(ctx)
-	iterator := storetypes.KVStorePrefixIterator(store, types.KeyValidator)
-	defer iterator.Close()
-
-	for ; iterator.Valid(); iterator.Next() {
-		var msg types.MsgSetDelegateAddresses
-		k.cdc.MustUnmarshal(iterator.Value(), &msg)
-		if msg.BtcOracleAddress == orchestratorAddress.String() {
-			return &msg, true
+	if msg.BtcOracleAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.BtcOracleAddress); err == nil {
+			store.Delete(types.GetOrchestratorAddressKey(addr))
 		}
 	}
-	return nil, false
+	if msg.BtcSignerAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.BtcSignerAddress); err == nil {
+			store.Delete(types.GetBtcSignerAddressKey(addr))
+		}
+	}
+	if msg.JudgeAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.JudgeAddress); err == nil {
+			store.Delete(types.GetJudgeAddressKey(addr))
+		}
+	}
+	if msg.ZkOracleAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.ZkOracleAddress); err == nil {
+			store.Delete(types.GetRelayerAddressKey(addr))
+		}
+	}
+}
+
+func (k Keeper) writeHotKeyIndexes(ctx sdk.Context, val sdk.ValAddress, msg *types.MsgSetDelegateAddresses) {
+	store := k.KVStore(ctx)
+	valBytes := val.Bytes()
+	if msg.BtcOracleAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.BtcOracleAddress); err == nil {
+			store.Set(types.GetOrchestratorAddressKey(addr), valBytes)
+		}
+	}
+	if msg.BtcSignerAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.BtcSignerAddress); err == nil {
+			store.Set(types.GetBtcSignerAddressKey(addr), valBytes)
+		}
+	}
+	if msg.JudgeAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.JudgeAddress); err == nil {
+			store.Set(types.GetJudgeAddressKey(addr), valBytes)
+		}
+	}
+	if msg.ZkOracleAddress != "" {
+		if addr, err := sdk.AccAddressFromBech32(msg.ZkOracleAddress); err == nil {
+			store.Set(types.GetRelayerAddressKey(addr), valBytes)
+		}
+	}
+}
+
+// --- O(1) lookups by hot key type ---
+
+func (k Keeper) getValidatorByHotKey(ctx sdk.Context, key []byte) (sdk.ValAddress, bool) {
+	store := k.KVStore(ctx)
+	bz := store.Get(key)
+	if bz == nil {
+		return nil, false
+	}
+	return sdk.ValAddress(bz), true
+}
+
+func (k Keeper) GetDelegateAddressesByValidator(ctx sdk.Context, val sdk.ValAddress) (*types.MsgSetDelegateAddresses, bool) {
+	store := k.KVStore(ctx)
+	bz := store.Get(types.GetValidatorKey(val))
+	if bz == nil {
+		return nil, false
+	}
+	var msg types.MsgSetDelegateAddresses
+	k.cdc.MustUnmarshal(bz, &msg)
+	return &msg, true
+}
+
+func (k Keeper) getDelegateAddressesByHotKey(ctx sdk.Context, indexKey []byte) (*types.MsgSetDelegateAddresses, bool) {
+	val, found := k.getValidatorByHotKey(ctx, indexKey)
+	if !found {
+		return nil, false
+	}
+	return k.GetDelegateAddressesByValidator(ctx, val)
+}
+
+func (k Keeper) GetDelegateAddressesByOrchestrator(ctx sdk.Context, addr sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+	return k.getDelegateAddressesByHotKey(ctx, types.GetOrchestratorAddressKey(addr))
+}
+
+func (k Keeper) GetDelegateAddressesByBtcSigner(ctx sdk.Context, addr sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+	return k.getDelegateAddressesByHotKey(ctx, types.GetBtcSignerAddressKey(addr))
+}
+
+func (k Keeper) GetDelegateAddressesByJudge(ctx sdk.Context, addr sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+	return k.getDelegateAddressesByHotKey(ctx, types.GetJudgeAddressKey(addr))
+}
+
+func (k Keeper) GetDelegateAddressesByRelayer(ctx sdk.Context, addr sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+	return k.getDelegateAddressesByHotKey(ctx, types.GetRelayerAddressKey(addr))
+}
+
+// GetDelegateAddresses is the legacy O(n) lookup by orchestrator. Kept for backwards compatibility.
+func (k Keeper) GetDelegateAddresses(ctx sdk.Context, orchestratorAddress sdk.AccAddress) (*types.MsgSetDelegateAddresses, bool) {
+	return k.GetDelegateAddressesByOrchestrator(ctx, orchestratorAddress)
 }
 
 func (k Keeper) GetAllDelegateAddresses(ctx sdk.Context) ([]types.MsgSetDelegateAddresses, error) {
@@ -75,33 +174,84 @@ func (k Keeper) GetAllDelegateAddresses(ctx sdk.Context) ([]types.MsgSetDelegate
 	return msgs, nil
 }
 
+// --- Check*ValidatorInSet functions ---
+
+func (k Keeper) checkHotKeyValidatorInSet(ctx sdk.Context, indexKey []byte, keyTypeName string) (sdk.ValAddress, error) {
+	val, found := k.getValidatorByHotKey(ctx, indexKey)
+	if !found {
+		return nil, fmt.Errorf("%s not registered", keyTypeName)
+	}
+
+	validator, err := k.StakingKeeper.Validator(ctx, val)
+	if err != nil || validator == nil {
+		return nil, fmt.Errorf("validator not found for %s", keyTypeName)
+	}
+	if !validator.IsBonded() {
+		return nil, sdkerrors.ErrInvalidRequest.Wrapf("validator not in active set for %s", keyTypeName)
+	}
+
+	return val, nil
+}
+
 func (k Keeper) CheckOrchestratorValidatorInSet(goCtx context.Context, orchestrator string) (sdk.ValAddress, error) {
 	ctx := sdk.UnwrapSDKContext(goCtx)
 	accAddr, err := sdk.AccAddressFromBech32(orchestrator)
 	if err != nil {
 		return nil, fmt.Errorf("invalid orchestrator address: %w", err)
 	}
-
-	delegateAddresses, found := k.GetDelegateAddresses(ctx, accAddr)
-	if !found {
-		return nil, fmt.Errorf("invalid btc oracle account address")
-	}
-
-	valAddress, err := sdk.ValAddressFromBech32(delegateAddresses.ValidatorAddress)
-	if err != nil {
-		return nil, fmt.Errorf("validator stored address is invalid bech32")
-	}
-
-	val, err := k.StakingKeeper.Validator(ctx, valAddress)
-	if err != nil || val == nil {
-		return nil, fmt.Errorf("validator not found")
-	}
-	if !val.IsBonded() {
-		return nil, sdkerrors.ErrInvalidRequest.Wrap("validator not in active set")
-	}
-
-	return valAddress, nil
+	return k.checkHotKeyValidatorInSet(ctx, types.GetOrchestratorAddressKey(accAddr), "orchestrator")
 }
+
+func (k Keeper) CheckBtcSignerValidatorInSet(goCtx context.Context, signerAddress string) (sdk.ValAddress, error) {
+	ctx := sdk.UnwrapSDKContext(goCtx)
+	accAddr, err := sdk.AccAddressFromBech32(signerAddress)
+	if err != nil {
+		return nil, fmt.Errorf("invalid btc signer address: %w", err)
+	}
+	return k.checkHotKeyValidatorInSet(ctx, types.GetBtcSignerAddressKey(accAddr), "btc signer")
+}
+
+func (k Keeper) CheckJudgeValidatorInSet(goCtx context.Context, judgeAddress string) (sdk.ValAddress, error) {
+	ctx := sdk.UnwrapSDKContext(goCtx)
+	accAddr, err := sdk.AccAddressFromBech32(judgeAddress)
+	if err != nil {
+		return nil, fmt.Errorf("invalid judge address: %w", err)
+	}
+	return k.checkHotKeyValidatorInSet(ctx, types.GetJudgeAddressKey(accAddr), "judge")
+}
+
+func (k Keeper) CheckRelayerValidatorInSet(goCtx context.Context, relayerAddress string) (sdk.ValAddress, error) {
+	ctx := sdk.UnwrapSDKContext(goCtx)
+	accAddr, err := sdk.AccAddressFromBech32(relayerAddress)
+	if err != nil {
+		return nil, fmt.Errorf("invalid relayer address: %w", err)
+	}
+	return k.checkHotKeyValidatorInSet(ctx, types.GetRelayerAddressKey(accAddr), "relayer")
+}
+
+// --- Uniqueness check: ensure address is not registered to a different validator ---
+
+func (k Keeper) isHotKeyTakenByOther(ctx sdk.Context, addr sdk.AccAddress, val sdk.ValAddress) bool {
+	allPrefixes := []func(sdk.AccAddress) []byte{
+		types.GetOrchestratorAddressKey,
+		types.GetBtcSignerAddressKey,
+		types.GetJudgeAddressKey,
+		types.GetRelayerAddressKey,
+	}
+	store := k.KVStore(ctx)
+	for _, keyFn := range allPrefixes {
+		bz := store.Get(keyFn(addr))
+		if bz != nil {
+			existingVal := sdk.ValAddress(bz)
+			if !existingVal.Equals(val) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// --- BTC public key functions (unchanged) ---
 
 func (k Keeper) SetBtcPublicKeyForValidator(ctx sdk.Context, validator sdk.ValAddress, btcPk types.BtcPublicKey) ([]byte, error) {
 	btcPkBytes, err := hex.DecodeString(btcPk.GetBtcPublicKey())

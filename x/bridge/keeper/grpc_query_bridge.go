@@ -73,16 +73,26 @@ func (q queryServer) RegisteredBtcDepositAddressByTwilightAddress(goCtx context.
 	}, nil
 }
 
-// RegisteredJudges returns all registered judges
+// RegisteredJudges returns all registered judges from centralized delegate keys
 func (q queryServer) RegisteredJudges(goCtx context.Context, req *types.QueryRegisteredJudgesRequest) (*types.QueryRegisteredJudgesResponse, error) {
 	if req == nil {
 		return nil, status.Error(codes.InvalidArgument, "invalid request")
 	}
+	ctx := sdk.UnwrapSDKContext(goCtx)
+	allDelegates, err := q.k.NyksKeeper.GetAllDelegateAddresses(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to get delegate addresses: %s", err)
+	}
 	var judges []types.MsgBootstrapFragment
-	q.k.IterateRegisteredJudges(goCtx, func(_ []byte, res types.MsgBootstrapFragment) bool {
-		judges = append(judges, res)
-		return false
-	})
+	for _, d := range allDelegates {
+		if d.JudgeAddress == "" {
+			continue
+		}
+		judges = append(judges, types.MsgBootstrapFragment{
+			JudgeAddress:     d.JudgeAddress,
+			ValidatorAddress: d.ValidatorAddress,
+		})
+	}
 	return &types.QueryRegisteredJudgesResponse{Judges: judges}, nil
 }
 
@@ -91,16 +101,17 @@ func (q queryServer) RegisteredJudgeAddressByValidatorAddress(goCtx context.Cont
 	if req == nil {
 		return nil, status.Error(codes.InvalidArgument, "invalid request")
 	}
+	ctx := sdk.UnwrapSDKContext(goCtx)
 	valAddr, err := sdk.ValAddressFromBech32(req.ValidatorAddress)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid validator address: %s", err)
 	}
-	judgeAddr, err := q.k.GetJudgeAddressForValidatorAddress(goCtx, valAddr)
-	if err != nil {
+	delegateKeys, found := q.k.NyksKeeper.GetDelegateAddressesByValidator(ctx, valAddr)
+	if !found || delegateKeys.JudgeAddress == "" {
 		return nil, status.Error(codes.NotFound, "judge address not found")
 	}
 	return &types.QueryRegisteredJudgeAddressByValidatorAddressResponse{
-		JudgeAddress:     judgeAddr.String(),
+		JudgeAddress:     delegateKeys.JudgeAddress,
 		ValidatorAddress: req.ValidatorAddress,
 	}, nil
 }

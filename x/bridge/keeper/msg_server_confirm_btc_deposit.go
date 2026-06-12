@@ -13,7 +13,7 @@ import (
 func (k msgServer) ConfirmBtcDeposit(goCtx context.Context, msg *types.MsgConfirmBtcDeposit) (*types.MsgConfirmBtcDepositResponse, error) {
 	ctx := sdk.UnwrapSDKContext(goCtx)
 
-	valAddr, err := k.NyksKeeper.CheckOrchestratorValidatorInSet(ctx, msg.OracleAddress)
+	valAddr, err := k.NyksKeeper.CheckOrchestratorValidatorInSet(ctx, msg.BtcOracleAddress)
 	if err != nil {
 		return nil, fmt.Errorf("could not check orchestrator validator inset: %w", err)
 	}

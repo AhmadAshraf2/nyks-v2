@@ -26,6 +26,7 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/cosmos/cosmos-sdk/types/module"
 	"github.com/cosmos/cosmos-sdk/x/auth"
+	"github.com/cosmos/cosmos-sdk/x/auth/ante"
 	authkeeper "github.com/cosmos/cosmos-sdk/x/auth/keeper"
 	authsims "github.com/cosmos/cosmos-sdk/x/auth/simulation"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
@@ -196,6 +197,7 @@ func New(
 	app.ForksKeeper.AttestationHandler = forksmodulekeeper.AttestationHandler{Keeper: app.ForksKeeper}
 	app.BridgeKeeper.NyksKeeper = app.ForksKeeper
 	app.BridgeKeeper.VoltKeeper = &app.VoltKeeper
+	app.VoltKeeper.NyksKeeper = app.ForksKeeper
 	app.ZkosKeeper.VoltKeeper = &app.VoltKeeper
 
 	// Register SendRestrictionFn on BankKeeper to track sats transfers
@@ -214,6 +216,21 @@ func New(
 
 	// build app
 	app.App = appBuilder.Build(db, traceStore, baseAppOptions...)
+
+	// set custom ante handler with HotKeyRoleGuard
+	anteHandler, err := NewAnteHandler(AnteHandlerOptions{
+		HandlerOptions: ante.HandlerOptions{
+			AccountKeeper:   app.AuthKeeper,
+			BankKeeper:      app.BankKeeper,
+			SignModeHandler: app.txConfig.SignModeHandler(),
+			SigGasConsumer:  ante.DefaultSigVerificationGasConsumer,
+		},
+		ForksKeeper: app.ForksKeeper,
+	})
+	if err != nil {
+		panic(err)
+	}
+	app.SetAnteHandler(anteHandler)
 
 	// register legacy modules
 	if err := app.registerIBCModules(appOpts); err != nil {

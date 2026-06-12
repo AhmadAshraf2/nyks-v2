@@ -20,6 +20,30 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "btcOracleAddress"}},
 				},
 				{RpcMethod: "DelegateKeysAll", Use: "delegate-keys-all", Short: "Query all delegate keys"},
+				{
+					RpcMethod:      "DelegateKeysByValidatorAddress",
+					Use:            "delegate-keys-by-validator-address [validator-address]",
+					Short:          "Query delegate keys by validator address",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "validatorAddress"}},
+				},
+				{
+					RpcMethod:      "DelegateKeysByJudgeAddress",
+					Use:            "delegate-keys-by-judge-address [judge-address]",
+					Short:          "Query delegate keys by judge address",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "judgeAddress"}},
+				},
+				{
+					RpcMethod:      "DelegateKeysByBtcSignerAddress",
+					Use:            "delegate-keys-by-btc-signer-address [btc-signer-address]",
+					Short:          "Query delegate keys by BTC signer address",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "btcSignerAddress"}},
+				},
+				{
+					RpcMethod:      "DelegateKeysByZkOracleAddress",
+					Use:            "delegate-keys-by-zk-oracle-address [zk-oracle-address]",
+					Short:          "Query delegate keys by zk oracle address",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "zkOracleAddress"}},
+				},
 			},
 		},
 		Tx: &autocliv1.ServiceCommandDescriptor{
@@ -29,10 +53,11 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 				{RpcMethod: "UpdateParams", Skip: true},
 				{
 					RpcMethod: "SetDelegateAddresses",
-					Use:       "set-delegate-addresses [validator-address] [btc-oracle-address] [btc-public-key] [zk-oracle-address]",
-					Short:     "Set delegate addresses",
+					Use:       "set-delegate-addresses [validator-address] [btc-oracle-address] [btc-public-key] [zk-oracle-address] [judge-address] [btc-signer-address]",
+					Short:     "Set delegate addresses for a validator",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{
-						{ProtoField: "validatorAddress"}, {ProtoField: "btcOracleAddress"}, {ProtoField: "btcPublicKey"}, {ProtoField: "zkOracleAddress"},
+						{ProtoField: "validatorAddress"}, {ProtoField: "btcOracleAddress"}, {ProtoField: "btcPublicKey"},
+						{ProtoField: "zkOracleAddress"}, {ProtoField: "judgeAddress"}, {ProtoField: "btcSignerAddress"},
 					},
 				},
 				{

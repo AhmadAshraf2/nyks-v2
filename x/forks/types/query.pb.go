@@ -400,6 +400,386 @@ func (m *QueryDelegateKeysAllResponse) GetAddresses() []MsgSetDelegateAddresses 
 	return nil
 }
 
+type QueryDelegateKeysByValidatorAddressRequest struct {
+	ValidatorAddress string `protobuf:"bytes,1,opt,name=validatorAddress,proto3" json:"validatorAddress,omitempty"`
+}
+
+func (m *QueryDelegateKeysByValidatorAddressRequest) Reset() {
+	*m = QueryDelegateKeysByValidatorAddressRequest{}
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByValidatorAddressRequest) ProtoMessage() {}
+func (*QueryDelegateKeysByValidatorAddressRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{8}
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByValidatorAddressRequest.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByValidatorAddressRequest.Merge(m, src)
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByValidatorAddressRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByValidatorAddressRequest proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByValidatorAddressRequest) GetValidatorAddress() string {
+	if m != nil {
+		return m.ValidatorAddress
+	}
+	return ""
+}
+
+type QueryDelegateKeysByValidatorAddressResponse struct {
+	Addresses MsgSetDelegateAddresses `protobuf:"bytes,1,opt,name=addresses,proto3" json:"addresses"`
+}
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) Reset() {
+	*m = QueryDelegateKeysByValidatorAddressResponse{}
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByValidatorAddressResponse) ProtoMessage() {}
+func (*QueryDelegateKeysByValidatorAddressResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{9}
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByValidatorAddressResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByValidatorAddressResponse.Merge(m, src)
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByValidatorAddressResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByValidatorAddressResponse proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) GetAddresses() MsgSetDelegateAddresses {
+	if m != nil {
+		return m.Addresses
+	}
+	return MsgSetDelegateAddresses{}
+}
+
+type QueryDelegateKeysByJudgeAddressRequest struct {
+	JudgeAddress string `protobuf:"bytes,1,opt,name=judgeAddress,proto3" json:"judgeAddress,omitempty"`
+}
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) Reset() {
+	*m = QueryDelegateKeysByJudgeAddressRequest{}
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) String() string { return proto.CompactTextString(m) }
+func (*QueryDelegateKeysByJudgeAddressRequest) ProtoMessage()    {}
+func (*QueryDelegateKeysByJudgeAddressRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{10}
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByJudgeAddressRequest.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByJudgeAddressRequest.Merge(m, src)
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByJudgeAddressRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByJudgeAddressRequest proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) GetJudgeAddress() string {
+	if m != nil {
+		return m.JudgeAddress
+	}
+	return ""
+}
+
+type QueryDelegateKeysByJudgeAddressResponse struct {
+	Addresses MsgSetDelegateAddresses `protobuf:"bytes,1,opt,name=addresses,proto3" json:"addresses"`
+}
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) Reset() {
+	*m = QueryDelegateKeysByJudgeAddressResponse{}
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) String() string { return proto.CompactTextString(m) }
+func (*QueryDelegateKeysByJudgeAddressResponse) ProtoMessage()    {}
+func (*QueryDelegateKeysByJudgeAddressResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{11}
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByJudgeAddressResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByJudgeAddressResponse.Merge(m, src)
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByJudgeAddressResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByJudgeAddressResponse proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) GetAddresses() MsgSetDelegateAddresses {
+	if m != nil {
+		return m.Addresses
+	}
+	return MsgSetDelegateAddresses{}
+}
+
+type QueryDelegateKeysByBtcSignerAddressRequest struct {
+	BtcSignerAddress string `protobuf:"bytes,1,opt,name=btcSignerAddress,proto3" json:"btcSignerAddress,omitempty"`
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) Reset() {
+	*m = QueryDelegateKeysByBtcSignerAddressRequest{}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByBtcSignerAddressRequest) ProtoMessage() {}
+func (*QueryDelegateKeysByBtcSignerAddressRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{12}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressRequest.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressRequest.Merge(m, src)
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressRequest proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) GetBtcSignerAddress() string {
+	if m != nil {
+		return m.BtcSignerAddress
+	}
+	return ""
+}
+
+type QueryDelegateKeysByBtcSignerAddressResponse struct {
+	Addresses MsgSetDelegateAddresses `protobuf:"bytes,1,opt,name=addresses,proto3" json:"addresses"`
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) Reset() {
+	*m = QueryDelegateKeysByBtcSignerAddressResponse{}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByBtcSignerAddressResponse) ProtoMessage() {}
+func (*QueryDelegateKeysByBtcSignerAddressResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{13}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressResponse.Merge(m, src)
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByBtcSignerAddressResponse proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) GetAddresses() MsgSetDelegateAddresses {
+	if m != nil {
+		return m.Addresses
+	}
+	return MsgSetDelegateAddresses{}
+}
+
+type QueryDelegateKeysByZkOracleAddressRequest struct {
+	ZkOracleAddress string `protobuf:"bytes,1,opt,name=zkOracleAddress,proto3" json:"zkOracleAddress,omitempty"`
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) Reset() {
+	*m = QueryDelegateKeysByZkOracleAddressRequest{}
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByZkOracleAddressRequest) ProtoMessage() {}
+func (*QueryDelegateKeysByZkOracleAddressRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{14}
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByZkOracleAddressRequest.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByZkOracleAddressRequest.Merge(m, src)
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByZkOracleAddressRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByZkOracleAddressRequest proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) GetZkOracleAddress() string {
+	if m != nil {
+		return m.ZkOracleAddress
+	}
+	return ""
+}
+
+type QueryDelegateKeysByZkOracleAddressResponse struct {
+	Addresses MsgSetDelegateAddresses `protobuf:"bytes,1,opt,name=addresses,proto3" json:"addresses"`
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) Reset() {
+	*m = QueryDelegateKeysByZkOracleAddressResponse{}
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) String() string {
+	return proto.CompactTextString(m)
+}
+func (*QueryDelegateKeysByZkOracleAddressResponse) ProtoMessage() {}
+func (*QueryDelegateKeysByZkOracleAddressResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_0927d5fe8fc4b190, []int{15}
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) XXX_Unmarshal(b []byte) error {
+	return m.Unmarshal(b)
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	if deterministic {
+		return xxx_messageInfo_QueryDelegateKeysByZkOracleAddressResponse.Marshal(b, m, deterministic)
+	} else {
+		b = b[:cap(b)]
+		n, err := m.MarshalToSizedBuffer(b)
+		if err != nil {
+			return nil, err
+		}
+		return b[:n], nil
+	}
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_QueryDelegateKeysByZkOracleAddressResponse.Merge(m, src)
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) XXX_Size() int {
+	return m.Size()
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_QueryDelegateKeysByZkOracleAddressResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_QueryDelegateKeysByZkOracleAddressResponse proto.InternalMessageInfo
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) GetAddresses() MsgSetDelegateAddresses {
+	if m != nil {
+		return m.Addresses
+	}
+	return MsgSetDelegateAddresses{}
+}
+
 func init() {
 	proto.RegisterType((*QueryParamsRequest)(nil), "twilightproject.nyks.forks.QueryParamsRequest")
 	proto.RegisterType((*QueryParamsResponse)(nil), "twilightproject.nyks.forks.QueryParamsResponse")
@@ -409,6 +789,14 @@ func init() {
 	proto.RegisterType((*QueryDelegateKeysByBtcOracleAddressResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByBtcOracleAddressResponse")
 	proto.RegisterType((*QueryDelegateKeysAllRequest)(nil), "twilightproject.nyks.forks.QueryDelegateKeysAllRequest")
 	proto.RegisterType((*QueryDelegateKeysAllResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysAllResponse")
+	proto.RegisterType((*QueryDelegateKeysByValidatorAddressRequest)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByValidatorAddressRequest")
+	proto.RegisterType((*QueryDelegateKeysByValidatorAddressResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByValidatorAddressResponse")
+	proto.RegisterType((*QueryDelegateKeysByJudgeAddressRequest)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByJudgeAddressRequest")
+	proto.RegisterType((*QueryDelegateKeysByJudgeAddressResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByJudgeAddressResponse")
+	proto.RegisterType((*QueryDelegateKeysByBtcSignerAddressRequest)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByBtcSignerAddressRequest")
+	proto.RegisterType((*QueryDelegateKeysByBtcSignerAddressResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByBtcSignerAddressResponse")
+	proto.RegisterType((*QueryDelegateKeysByZkOracleAddressRequest)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByZkOracleAddressRequest")
+	proto.RegisterType((*QueryDelegateKeysByZkOracleAddressResponse)(nil), "twilightproject.nyks.forks.QueryDelegateKeysByZkOracleAddressResponse")
 }
 
 func init() {
@@ -416,49 +804,65 @@ func init() {
 }
 
 var fileDescriptor_0927d5fe8fc4b190 = []byte{
-	// 669 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xac, 0x55, 0x4f, 0x4f, 0xd4, 0x40,
-	0x14, 0xdf, 0xe1, 0xcf, 0xea, 0x0e, 0x18, 0x74, 0xe4, 0xb0, 0x54, 0xa8, 0xd8, 0x4d, 0x64, 0x5d,
-	0xb5, 0x25, 0xe0, 0xbf, 0x8b, 0x87, 0xdd, 0xa8, 0x98, 0x18, 0xa3, 0x14, 0x8d, 0x46, 0x4d, 0x9a,
-	0xe9, 0xee, 0x58, 0x2a, 0xa5, 0x53, 0x3a, 0x43, 0xa0, 0x31, 0x5e, 0x3c, 0x78, 0x54, 0x13, 0xfd,
-	0x02, 0xde, 0x3c, 0xf2, 0x01, 0xfc, 0x00, 0x1c, 0x49, 0xbc, 0x78, 0x32, 0x06, 0x4c, 0xfc, 0x1a,
-	0xa6, 0xd3, 0x29, 0x2c, 0xbb, 0xa5, 0xb0, 0xd1, 0x4b, 0xd3, 0xbe, 0xf9, 0xbd, 0xdf, 0xfb, 0xfd,
-	0x5e, 0xdf, 0x6b, 0xe1, 0x79, 0xbe, 0xe6, 0x7a, 0xae, 0xb3, 0xc8, 0x83, 0x90, 0xbe, 0x22, 0x4d,
-	0x6e, 0xf8, 0xd1, 0x12, 0x33, 0x5e, 0xd2, 0x70, 0x89, 0x19, 0x2b, 0xab, 0x24, 0x8c, 0xf4, 0x20,
-	0xa4, 0x9c, 0x22, 0xa5, 0x03, 0xa7, 0xc7, 0x38, 0x5d, 0xe0, 0x94, 0x53, 0x78, 0xd9, 0xf5, 0xa9,
-	0x21, 0xae, 0x09, 0x5c, 0x19, 0x75, 0xa8, 0x43, 0xc5, 0xad, 0x11, 0xdf, 0xc9, 0xe8, 0xb8, 0x43,
-	0xa9, 0xe3, 0x11, 0x03, 0x07, 0xae, 0x81, 0x7d, 0x9f, 0x72, 0xcc, 0x5d, 0xea, 0x33, 0x79, 0x3a,
-	0x95, 0x23, 0x25, 0xc0, 0x21, 0x5e, 0x4e, 0x81, 0x95, 0x1c, 0x20, 0x5f, 0x97, 0xa0, 0x4b, 0x39,
-	0x20, 0xcc, 0x39, 0x61, 0x49, 0xf1, 0x04, 0xad, 0x8d, 0x42, 0x34, 0x1f, 0xbb, 0x7d, 0x28, 0xea,
-	0x98, 0x64, 0x65, 0x95, 0x30, 0xae, 0xbd, 0x80, 0xa7, 0xf7, 0x45, 0x59, 0x40, 0x7d, 0x46, 0xd0,
-	0x6d, 0x58, 0x4c, 0xf4, 0x94, 0xc1, 0x24, 0xa8, 0x0e, 0xcd, 0x68, 0xfa, 0xc1, 0xcd, 0xd1, 0x93,
-	0xdc, 0x46, 0x69, 0xf3, 0xe7, 0xd9, 0xc2, 0xd7, 0x3f, 0x1b, 0x35, 0x60, 0xca, 0x64, 0xed, 0x03,
-	0x80, 0x65, 0x41, 0x5f, 0xdf, 0x93, 0x93, 0x96, 0x46, 0xa3, 0x70, 0xd0, 0x73, 0x97, 0x5d, 0x2e,
-	0x4a, 0x0c, 0x98, 0xc9, 0x03, 0x1a, 0x83, 0xc7, 0x69, 0xd8, 0x22, 0xa1, 0x65, 0x47, 0xe5, 0xbe,
-	0x49, 0x50, 0x2d, 0x99, 0xc7, 0xc4, 0x73, 0x23, 0x42, 0x15, 0x78, 0x22, 0x08, 0x69, 0x40, 0x19,
-	0xf6, 0x2c, 0x1e, 0x05, 0xa4, 0xdc, 0x2f, 0xce, 0x87, 0xd3, 0xe0, 0xa3, 0x28, 0x20, 0x68, 0x02,
-	0x42, 0x9b, 0x37, 0xad, 0x45, 0x12, 0x8b, 0x2d, 0x0f, 0x08, 0xea, 0x92, 0xcd, 0x9b, 0x77, 0x45,
-	0x40, 0xf3, 0xe1, 0x58, 0x86, 0x20, 0xe9, 0x7a, 0x1e, 0x0e, 0xb7, 0xf5, 0x2d, 0xf6, 0xde, 0x5f,
-	0x1d, 0x9a, 0x99, 0xca, 0xf3, 0xde, 0xc6, 0xd3, 0x18, 0x88, 0x1b, 0x60, 0xee, 0xa3, 0xd0, 0x9e,
-	0xc2, 0x9a, 0xa8, 0x77, 0x8b, 0x78, 0xc4, 0xc1, 0x9c, 0xdc, 0x23, 0x11, 0x6b, 0x44, 0x0d, 0xde,
-	0x7c, 0x10, 0xe2, 0xa6, 0x47, 0xea, 0xad, 0x56, 0x48, 0xd8, 0x6e, 0x4b, 0x6a, 0xf0, 0xa4, 0xdd,
-	0x71, 0x24, 0xba, 0x53, 0x32, 0xbb, 0xe2, 0xda, 0x3b, 0x00, 0x2f, 0x1e, 0x89, 0x5a, 0x9a, 0x7b,
-	0x02, 0x4b, 0x38, 0x09, 0x91, 0xf4, 0xad, 0xce, 0xe6, 0x39, 0xbb, 0xcf, 0x9c, 0x05, 0xc2, 0x53,
-	0xf2, 0x7a, 0x9a, 0x2a, 0x5d, 0xee, 0x71, 0x69, 0x13, 0xf0, 0x4c, 0x97, 0x8e, 0xba, 0xe7, 0xa5,
-	0x13, 0xb6, 0x06, 0xc7, 0xb3, 0x8f, 0xb3, 0x75, 0xf5, 0xff, 0x2f, 0x5d, 0x33, 0x5f, 0x8a, 0x70,
-	0x50, 0x54, 0x46, 0x9f, 0x01, 0x2c, 0x26, 0x43, 0x8a, 0xf4, 0x3c, 0xea, 0xee, 0xfd, 0x50, 0x8c,
-	0x23, 0xe3, 0x13, 0x3b, 0xda, 0x85, 0xb7, 0xdf, 0x7f, 0x7f, 0xea, 0xab, 0xa0, 0x73, 0x46, 0xe6,
-	0x76, 0x8a, 0x4b, 0xb2, 0x1d, 0x68, 0x03, 0xc0, 0x91, 0x39, 0xc2, 0xdb, 0x47, 0x11, 0x5d, 0x39,
-	0xb4, 0x5e, 0xc6, 0x2a, 0x29, 0x57, 0x7b, 0xcc, 0x92, 0x5a, 0xa7, 0x85, 0xd6, 0x1a, 0xaa, 0xee,
-	0x6a, 0xbd, 0xdc, 0x2d, 0xb6, 0x7d, 0x9c, 0xd1, 0xfb, 0x3e, 0xa8, 0xe6, 0xcf, 0x1b, 0xba, 0x73,
-	0xa8, 0x96, 0x23, 0xed, 0x82, 0x32, 0xf7, 0xcf, 0x3c, 0xd2, 0xe5, 0x73, 0xe1, 0xf2, 0x31, 0x5a,
-	0x38, 0xc0, 0x65, 0xf2, 0xc1, 0x6c, 0x49, 0x32, 0x6b, 0x89, 0x44, 0xcc, 0xb2, 0x23, 0x2b, 0xfe,
-	0x8a, 0x50, 0x41, 0x68, 0xc9, 0x99, 0x32, 0x5e, 0x77, 0x2e, 0xe1, 0x1b, 0xf4, 0x0d, 0xc0, 0x91,
-	0x8e, 0xc9, 0x46, 0xd7, 0x7b, 0x52, 0xbe, 0xb7, 0x2a, 0xca, 0x8d, 0xde, 0x13, 0xa5, 0xc7, 0x6b,
-	0xc2, 0xe3, 0x34, 0xd2, 0x7b, 0xf0, 0x88, 0x3d, 0xaf, 0x71, 0x73, 0x73, 0x5b, 0x05, 0x5b, 0xdb,
-	0x2a, 0xf8, 0xb5, 0xad, 0x82, 0x8f, 0x3b, 0x6a, 0x61, 0x6b, 0x47, 0x2d, 0xfc, 0xd8, 0x51, 0x0b,
-	0xcf, 0x2a, 0xd9, 0x44, 0xeb, 0xe9, 0x4f, 0x28, 0x0a, 0x08, 0xb3, 0x8b, 0xe2, 0xd7, 0x32, 0xfb,
-	0x37, 0x00, 0x00, 0xff, 0xff, 0xa2, 0xf8, 0x83, 0xde, 0x63, 0x07, 0x00, 0x00,
+	// 923 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xb4, 0x57, 0x4d, 0x4f, 0xe3, 0x46,
+	0x18, 0x8e, 0xc3, 0x47, 0x9b, 0x81, 0x96, 0x76, 0xca, 0x21, 0xb8, 0x90, 0x52, 0x47, 0x82, 0x90,
+	0xb6, 0x31, 0x82, 0x7e, 0x5d, 0x7a, 0x48, 0x5a, 0xa0, 0xa2, 0x54, 0x2d, 0x0e, 0xf4, 0x83, 0x56,
+	0x8a, 0x9c, 0x64, 0x6a, 0x4c, 0x8c, 0xc7, 0xd8, 0x43, 0xc1, 0x54, 0xb9, 0x20, 0x75, 0xa5, 0x3d,
+	0xec, 0x87, 0xb4, 0xfb, 0x23, 0xf6, 0xc8, 0x0f, 0xd8, 0x1f, 0x80, 0xf6, 0x84, 0xb4, 0x97, 0x3d,
+	0xad, 0x56, 0xb0, 0xd2, 0xfe, 0x86, 0xbd, 0xad, 0x32, 0xb6, 0x49, 0x6c, 0x4f, 0x0c, 0x26, 0x9b,
+	0x0b, 0x4a, 0xde, 0x79, 0xe7, 0x99, 0xe7, 0x79, 0xc6, 0xaf, 0x1f, 0x02, 0x66, 0xc8, 0x81, 0xaa,
+	0xa9, 0xca, 0x36, 0x31, 0x4c, 0xbc, 0x83, 0x6a, 0x44, 0xd4, 0xed, 0x86, 0x25, 0xfe, 0x83, 0xcd,
+	0x86, 0x25, 0xee, 0xed, 0x23, 0xd3, 0x2e, 0x18, 0x26, 0x26, 0x18, 0xf2, 0x81, 0xbe, 0x42, 0xab,
+	0xaf, 0x40, 0xfb, 0xf8, 0x0f, 0xe5, 0x5d, 0x55, 0xc7, 0x22, 0xfd, 0xeb, 0xb4, 0xf3, 0xe3, 0x0a,
+	0x56, 0x30, 0xfd, 0x28, 0xb6, 0x3e, 0xb9, 0xd5, 0x49, 0x05, 0x63, 0x45, 0x43, 0xa2, 0x6c, 0xa8,
+	0xa2, 0xac, 0xeb, 0x98, 0xc8, 0x44, 0xc5, 0xba, 0xe5, 0xae, 0xce, 0x46, 0x50, 0x31, 0x64, 0x53,
+	0xde, 0xf5, 0x1a, 0xb3, 0x11, 0x8d, 0xe4, 0xd0, 0x6d, 0xfa, 0x3c, 0xa2, 0x49, 0x26, 0x04, 0x59,
+	0xce, 0xe1, 0x4e, 0xb7, 0x30, 0x0e, 0xe0, 0x7a, 0x4b, 0xed, 0xaf, 0xf4, 0x1c, 0x09, 0xed, 0xed,
+	0x23, 0x8b, 0x08, 0x7f, 0x83, 0x8f, 0x7c, 0x55, 0xcb, 0xc0, 0xba, 0x85, 0xe0, 0x12, 0x18, 0x76,
+	0xf8, 0xa4, 0xb9, 0x69, 0x2e, 0x37, 0xb2, 0x20, 0x14, 0xba, 0x9b, 0x53, 0x70, 0xf6, 0x96, 0x52,
+	0xa7, 0xcf, 0x3f, 0x49, 0x3c, 0x7a, 0x75, 0x92, 0xe7, 0x24, 0x77, 0xb3, 0x70, 0x8f, 0x03, 0x69,
+	0x0a, 0x5f, 0x6c, 0xd3, 0xf1, 0x8e, 0x86, 0xe3, 0x60, 0x48, 0x53, 0x77, 0x55, 0x42, 0x8f, 0x18,
+	0x94, 0x9c, 0x2f, 0x70, 0x02, 0xbc, 0x8b, 0xcd, 0x3a, 0x32, 0x2b, 0x55, 0x3b, 0x9d, 0x9c, 0xe6,
+	0x72, 0x29, 0xe9, 0x1d, 0xfa, 0xbd, 0x64, 0xc3, 0x2c, 0x78, 0xcf, 0x30, 0xb1, 0x81, 0x2d, 0x59,
+	0xab, 0x10, 0xdb, 0x40, 0xe9, 0x01, 0xba, 0x3e, 0xea, 0x15, 0x37, 0x6c, 0x03, 0xc1, 0x29, 0x00,
+	0xaa, 0xa4, 0x56, 0xd9, 0x46, 0x2d, 0xb2, 0xe9, 0x41, 0x0a, 0x9d, 0xaa, 0x92, 0xda, 0x8f, 0xb4,
+	0x20, 0xe8, 0x60, 0x82, 0x41, 0xc8, 0x55, 0xbd, 0x0e, 0x46, 0x3b, 0x7c, 0x6b, 0x69, 0x1f, 0xc8,
+	0x8d, 0x2c, 0xcc, 0x46, 0x69, 0xef, 0xc0, 0x29, 0x0d, 0xb6, 0x0c, 0x90, 0x7c, 0x10, 0xc2, 0x1f,
+	0x20, 0x4f, 0xcf, 0xfb, 0x01, 0x69, 0x48, 0x91, 0x09, 0xfa, 0x09, 0xd9, 0x56, 0xc9, 0x2e, 0x91,
+	0xda, 0x2f, 0xa6, 0x5c, 0xd3, 0x50, 0xb1, 0x5e, 0x37, 0x91, 0x75, 0x69, 0x49, 0x1e, 0x7c, 0x50,
+	0x0d, 0x2c, 0x51, 0x77, 0x52, 0x52, 0xa8, 0x2e, 0xdc, 0xe2, 0xc0, 0x67, 0xd7, 0x82, 0x76, 0xc5,
+	0xfd, 0x0e, 0x52, 0xb2, 0x53, 0x42, 0xde, 0xad, 0x2e, 0x46, 0x29, 0xfb, 0xd9, 0x52, 0xca, 0x88,
+	0x78, 0xe0, 0x45, 0x6f, 0xab, 0xab, 0xb2, 0x8d, 0x25, 0x4c, 0x81, 0x8f, 0x43, 0x3c, 0x8a, 0x9a,
+	0xe6, 0x3d, 0x61, 0x07, 0x60, 0x92, 0xbd, 0xcc, 0xe6, 0x35, 0xf0, 0xd6, 0x78, 0xb1, 0xad, 0xff,
+	0x4d, 0xd6, 0xd4, 0xba, 0x4c, 0xb0, 0x19, 0xb6, 0xfe, 0xdf, 0xc0, 0x92, 0x67, 0x7d, 0xb0, 0xde,
+	0xcd, 0xfa, 0x30, 0x74, 0xbf, 0xad, 0x5f, 0x03, 0x33, 0x0c, 0x1e, 0xab, 0xfb, 0x75, 0x25, 0xf8,
+	0x64, 0x09, 0x60, 0x74, 0xa7, 0xa3, 0xec, 0x4a, 0xf3, 0xd5, 0x84, 0x63, 0x0e, 0xcc, 0x5e, 0x09,
+	0xd7, 0x6f, 0x49, 0x5d, 0x07, 0xa6, 0xac, 0x2a, 0x3a, 0x32, 0x99, 0x03, 0xe3, 0x5b, 0xea, 0x18,
+	0x18, 0x5f, 0x3d, 0x62, 0x60, 0x02, 0xd0, 0xfd, 0x96, 0xb8, 0x09, 0xe6, 0x18, 0x3c, 0xb6, 0x1a,
+	0xcc, 0x57, 0x42, 0x0e, 0x8c, 0x1d, 0x35, 0x58, 0x6f, 0x84, 0x60, 0x59, 0xf8, 0x9f, 0x63, 0x5a,
+	0x17, 0xc2, 0xed, 0xb3, 0xbc, 0x85, 0x27, 0xef, 0x83, 0x21, 0xca, 0x03, 0x3e, 0xe4, 0xc0, 0xb0,
+	0x13, 0x0e, 0xb0, 0x10, 0x05, 0x1d, 0xce, 0x25, 0x5e, 0xbc, 0x76, 0xbf, 0x23, 0x47, 0x98, 0x3b,
+	0x7e, 0xfa, 0xf2, 0x41, 0x32, 0x0b, 0x3f, 0x15, 0x99, 0xa9, 0x48, 0xff, 0x38, 0xa9, 0x04, 0x4f,
+	0x38, 0x30, 0xb6, 0x82, 0x48, 0x67, 0x04, 0xc0, 0x2f, 0xaf, 0x3c, 0x8f, 0x11, 0x61, 0xfc, 0x57,
+	0x31, 0x77, 0xb9, 0x5c, 0xe7, 0x29, 0xd7, 0x3c, 0xcc, 0x5d, 0x72, 0xfd, 0x22, 0x4c, 0xb6, 0x33,
+	0x46, 0xe0, 0xdd, 0x24, 0xc8, 0x44, 0xbf, 0xe7, 0xe1, 0xf2, 0x95, 0x5c, 0xae, 0x95, 0x41, 0xfc,
+	0x4a, 0xcf, 0x38, 0xae, 0xca, 0xbf, 0xa8, 0xca, 0x4d, 0x58, 0xee, 0xa2, 0xd2, 0xf9, 0x47, 0xa5,
+	0xee, 0x82, 0x55, 0x1a, 0xc8, 0xb6, 0x2a, 0x55, 0xbb, 0xd2, 0x4a, 0x6f, 0x4c, 0x01, 0x2b, 0xee,
+	0x33, 0x25, 0xfe, 0x17, 0x0c, 0xbf, 0x26, 0x7c, 0xcc, 0x81, 0xb1, 0x40, 0xa2, 0xc0, 0x6f, 0x62,
+	0x31, 0x6f, 0x47, 0x14, 0xff, 0x6d, 0xfc, 0x8d, 0xae, 0xc6, 0xaf, 0xa9, 0xc6, 0x79, 0x58, 0x88,
+	0xa1, 0x51, 0xd6, 0x34, 0x78, 0x27, 0x74, 0x9f, 0xc1, 0xf0, 0x88, 0x7d, 0x9f, 0x5d, 0x82, 0x2d,
+	0xf6, 0x7d, 0x76, 0x4b, 0x31, 0x61, 0x8b, 0x6a, 0xdd, 0x80, 0x52, 0xbc, 0xfb, 0xbc, 0x4c, 0xcf,
+	0xf6, 0x75, 0x06, 0x03, 0xb5, 0x09, 0x5f, 0x73, 0x80, 0xef, 0x9e, 0x3a, 0xb0, 0x14, 0x53, 0x03,
+	0x23, 0x01, 0xf9, 0xef, 0x7b, 0xc2, 0x70, 0x3d, 0x90, 0xa8, 0x07, 0x6b, 0x70, 0x35, 0x9e, 0x07,
+	0x34, 0x66, 0xdb, 0xfa, 0x3b, 0x53, 0xb7, 0xc9, 0x9e, 0x6d, 0x5f, 0x24, 0xdd, 0x64, 0xb6, 0x59,
+	0x71, 0x79, 0x93, 0xd9, 0x66, 0x66, 0x63, 0x2f, 0xb3, 0x6d, 0x51, 0x40, 0xdf, 0x6c, 0xfb, 0xce,
+	0x68, 0xc2, 0xdb, 0x49, 0x30, 0x15, 0x99, 0x61, 0x70, 0x29, 0xa6, 0x0e, 0x76, 0xb6, 0xf2, 0xcb,
+	0xbd, 0xc2, 0xb8, 0x6e, 0xfc, 0x49, 0xdd, 0x28, 0xc3, 0xf5, 0x78, 0x6e, 0x1c, 0x35, 0x42, 0x2f,
+	0xba, 0x40, 0xa6, 0x37, 0x4b, 0xdf, 0x9d, 0x9e, 0x67, 0xb8, 0xb3, 0xf3, 0x0c, 0xf7, 0xe2, 0x3c,
+	0xc3, 0xdd, 0xbf, 0xc8, 0x24, 0xce, 0x2e, 0x32, 0x89, 0x67, 0x17, 0x99, 0xc4, 0x56, 0x96, 0x7d,
+	0xd6, 0xa1, 0xf7, 0x2b, 0xd1, 0x36, 0x90, 0x55, 0x1d, 0xa6, 0xbf, 0xfd, 0x16, 0xdf, 0x04, 0x00,
+	0x00, 0xff, 0xff, 0xb0, 0x79, 0x3a, 0xb6, 0x04, 0x0f, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -481,6 +885,14 @@ type QueryClient interface {
 	DelegateKeysByBtcOracleAddress(ctx context.Context, in *QueryDelegateKeysByBtcOracleAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByBtcOracleAddressResponse, error)
 	// DelegateKeysAll queries all delegate keys.
 	DelegateKeysAll(ctx context.Context, in *QueryDelegateKeysAllRequest, opts ...grpc.CallOption) (*QueryDelegateKeysAllResponse, error)
+	// DelegateKeysByValidatorAddress queries delegate keys by validator address.
+	DelegateKeysByValidatorAddress(ctx context.Context, in *QueryDelegateKeysByValidatorAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByValidatorAddressResponse, error)
+	// DelegateKeysByJudgeAddress queries delegate keys by judge address.
+	DelegateKeysByJudgeAddress(ctx context.Context, in *QueryDelegateKeysByJudgeAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByJudgeAddressResponse, error)
+	// DelegateKeysByBtcSignerAddress queries delegate keys by btc signer address.
+	DelegateKeysByBtcSignerAddress(ctx context.Context, in *QueryDelegateKeysByBtcSignerAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByBtcSignerAddressResponse, error)
+	// DelegateKeysByZkOracleAddress queries delegate keys by zk oracle address.
+	DelegateKeysByZkOracleAddress(ctx context.Context, in *QueryDelegateKeysByZkOracleAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByZkOracleAddressResponse, error)
 }
 
 type queryClient struct {
@@ -527,6 +939,42 @@ func (c *queryClient) DelegateKeysAll(ctx context.Context, in *QueryDelegateKeys
 	return out, nil
 }
 
+func (c *queryClient) DelegateKeysByValidatorAddress(ctx context.Context, in *QueryDelegateKeysByValidatorAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByValidatorAddressResponse, error) {
+	out := new(QueryDelegateKeysByValidatorAddressResponse)
+	err := c.cc.Invoke(ctx, "/twilightproject.nyks.forks.Query/DelegateKeysByValidatorAddress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *queryClient) DelegateKeysByJudgeAddress(ctx context.Context, in *QueryDelegateKeysByJudgeAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByJudgeAddressResponse, error) {
+	out := new(QueryDelegateKeysByJudgeAddressResponse)
+	err := c.cc.Invoke(ctx, "/twilightproject.nyks.forks.Query/DelegateKeysByJudgeAddress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *queryClient) DelegateKeysByBtcSignerAddress(ctx context.Context, in *QueryDelegateKeysByBtcSignerAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByBtcSignerAddressResponse, error) {
+	out := new(QueryDelegateKeysByBtcSignerAddressResponse)
+	err := c.cc.Invoke(ctx, "/twilightproject.nyks.forks.Query/DelegateKeysByBtcSignerAddress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *queryClient) DelegateKeysByZkOracleAddress(ctx context.Context, in *QueryDelegateKeysByZkOracleAddressRequest, opts ...grpc.CallOption) (*QueryDelegateKeysByZkOracleAddressResponse, error) {
+	out := new(QueryDelegateKeysByZkOracleAddressResponse)
+	err := c.cc.Invoke(ctx, "/twilightproject.nyks.forks.Query/DelegateKeysByZkOracleAddress", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // QueryServer is the server API for Query service.
 type QueryServer interface {
 	// Parameters queries the parameters of the module.
@@ -537,6 +985,14 @@ type QueryServer interface {
 	DelegateKeysByBtcOracleAddress(context.Context, *QueryDelegateKeysByBtcOracleAddressRequest) (*QueryDelegateKeysByBtcOracleAddressResponse, error)
 	// DelegateKeysAll queries all delegate keys.
 	DelegateKeysAll(context.Context, *QueryDelegateKeysAllRequest) (*QueryDelegateKeysAllResponse, error)
+	// DelegateKeysByValidatorAddress queries delegate keys by validator address.
+	DelegateKeysByValidatorAddress(context.Context, *QueryDelegateKeysByValidatorAddressRequest) (*QueryDelegateKeysByValidatorAddressResponse, error)
+	// DelegateKeysByJudgeAddress queries delegate keys by judge address.
+	DelegateKeysByJudgeAddress(context.Context, *QueryDelegateKeysByJudgeAddressRequest) (*QueryDelegateKeysByJudgeAddressResponse, error)
+	// DelegateKeysByBtcSignerAddress queries delegate keys by btc signer address.
+	DelegateKeysByBtcSignerAddress(context.Context, *QueryDelegateKeysByBtcSignerAddressRequest) (*QueryDelegateKeysByBtcSignerAddressResponse, error)
+	// DelegateKeysByZkOracleAddress queries delegate keys by zk oracle address.
+	DelegateKeysByZkOracleAddress(context.Context, *QueryDelegateKeysByZkOracleAddressRequest) (*QueryDelegateKeysByZkOracleAddressResponse, error)
 }
 
 // UnimplementedQueryServer can be embedded to have forward compatible implementations.
@@ -554,6 +1010,18 @@ func (*UnimplementedQueryServer) DelegateKeysByBtcOracleAddress(ctx context.Cont
 }
 func (*UnimplementedQueryServer) DelegateKeysAll(ctx context.Context, req *QueryDelegateKeysAllRequest) (*QueryDelegateKeysAllResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DelegateKeysAll not implemented")
+}
+func (*UnimplementedQueryServer) DelegateKeysByValidatorAddress(ctx context.Context, req *QueryDelegateKeysByValidatorAddressRequest) (*QueryDelegateKeysByValidatorAddressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DelegateKeysByValidatorAddress not implemented")
+}
+func (*UnimplementedQueryServer) DelegateKeysByJudgeAddress(ctx context.Context, req *QueryDelegateKeysByJudgeAddressRequest) (*QueryDelegateKeysByJudgeAddressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DelegateKeysByJudgeAddress not implemented")
+}
+func (*UnimplementedQueryServer) DelegateKeysByBtcSignerAddress(ctx context.Context, req *QueryDelegateKeysByBtcSignerAddressRequest) (*QueryDelegateKeysByBtcSignerAddressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DelegateKeysByBtcSignerAddress not implemented")
+}
+func (*UnimplementedQueryServer) DelegateKeysByZkOracleAddress(ctx context.Context, req *QueryDelegateKeysByZkOracleAddressRequest) (*QueryDelegateKeysByZkOracleAddressResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DelegateKeysByZkOracleAddress not implemented")
 }
 
 func RegisterQueryServer(s grpc1.Server, srv QueryServer) {
@@ -632,6 +1100,78 @@ func _Query_DelegateKeysAll_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Query_DelegateKeysByValidatorAddress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDelegateKeysByValidatorAddressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServer).DelegateKeysByValidatorAddress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/twilightproject.nyks.forks.Query/DelegateKeysByValidatorAddress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServer).DelegateKeysByValidatorAddress(ctx, req.(*QueryDelegateKeysByValidatorAddressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Query_DelegateKeysByJudgeAddress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDelegateKeysByJudgeAddressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServer).DelegateKeysByJudgeAddress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/twilightproject.nyks.forks.Query/DelegateKeysByJudgeAddress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServer).DelegateKeysByJudgeAddress(ctx, req.(*QueryDelegateKeysByJudgeAddressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Query_DelegateKeysByBtcSignerAddress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDelegateKeysByBtcSignerAddressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServer).DelegateKeysByBtcSignerAddress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/twilightproject.nyks.forks.Query/DelegateKeysByBtcSignerAddress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServer).DelegateKeysByBtcSignerAddress(ctx, req.(*QueryDelegateKeysByBtcSignerAddressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Query_DelegateKeysByZkOracleAddress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDelegateKeysByZkOracleAddressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QueryServer).DelegateKeysByZkOracleAddress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/twilightproject.nyks.forks.Query/DelegateKeysByZkOracleAddress",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QueryServer).DelegateKeysByZkOracleAddress(ctx, req.(*QueryDelegateKeysByZkOracleAddressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var Query_serviceDesc = _Query_serviceDesc
 var _Query_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "twilightproject.nyks.forks.Query",
@@ -652,6 +1192,22 @@ var _Query_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DelegateKeysAll",
 			Handler:    _Query_DelegateKeysAll_Handler,
+		},
+		{
+			MethodName: "DelegateKeysByValidatorAddress",
+			Handler:    _Query_DelegateKeysByValidatorAddress_Handler,
+		},
+		{
+			MethodName: "DelegateKeysByJudgeAddress",
+			Handler:    _Query_DelegateKeysByJudgeAddress_Handler,
+		},
+		{
+			MethodName: "DelegateKeysByBtcSignerAddress",
+			Handler:    _Query_DelegateKeysByBtcSignerAddress_Handler,
+		},
+		{
+			MethodName: "DelegateKeysByZkOracleAddress",
+			Handler:    _Query_DelegateKeysByZkOracleAddress_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
@@ -921,6 +1477,258 @@ func (m *QueryDelegateKeysAllResponse) MarshalToSizedBuffer(dAtA []byte) (int, e
 	return len(dAtA) - i, nil
 }
 
+func (m *QueryDelegateKeysByValidatorAddressRequest) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByValidatorAddressRequest) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByValidatorAddressRequest) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.ValidatorAddress) > 0 {
+		i -= len(m.ValidatorAddress)
+		copy(dAtA[i:], m.ValidatorAddress)
+		i = encodeVarintQuery(dAtA, i, uint64(len(m.ValidatorAddress)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	{
+		size, err := m.Addresses.MarshalToSizedBuffer(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarintQuery(dAtA, i, uint64(size))
+	}
+	i--
+	dAtA[i] = 0xa
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.JudgeAddress) > 0 {
+		i -= len(m.JudgeAddress)
+		copy(dAtA[i:], m.JudgeAddress)
+		i = encodeVarintQuery(dAtA, i, uint64(len(m.JudgeAddress)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	{
+		size, err := m.Addresses.MarshalToSizedBuffer(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarintQuery(dAtA, i, uint64(size))
+	}
+	i--
+	dAtA[i] = 0xa
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.BtcSignerAddress) > 0 {
+		i -= len(m.BtcSignerAddress)
+		copy(dAtA[i:], m.BtcSignerAddress)
+		i = encodeVarintQuery(dAtA, i, uint64(len(m.BtcSignerAddress)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	{
+		size, err := m.Addresses.MarshalToSizedBuffer(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarintQuery(dAtA, i, uint64(size))
+	}
+	i--
+	dAtA[i] = 0xa
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if len(m.ZkOracleAddress) > 0 {
+		i -= len(m.ZkOracleAddress)
+		copy(dAtA[i:], m.ZkOracleAddress)
+		i = encodeVarintQuery(dAtA, i, uint64(len(m.ZkOracleAddress)))
+		i--
+		dAtA[i] = 0xa
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) Marshal() (dAtA []byte, err error) {
+	size := m.Size()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBuffer(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) MarshalTo(dAtA []byte) (int, error) {
+	size := m.Size()
+	return m.MarshalToSizedBuffer(dAtA[:size])
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) MarshalToSizedBuffer(dAtA []byte) (int, error) {
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	{
+		size, err := m.Addresses.MarshalToSizedBuffer(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = encodeVarintQuery(dAtA, i, uint64(size))
+	}
+	i--
+	dAtA[i] = 0xa
+	return len(dAtA) - i, nil
+}
+
 func encodeVarintQuery(dAtA []byte, offset int, v uint64) int {
 	offset -= sovQuery(v)
 	base := offset
@@ -1035,6 +1843,102 @@ func (m *QueryDelegateKeysAllResponse) Size() (n int) {
 			n += 1 + l + sovQuery(uint64(l))
 		}
 	}
+	return n
+}
+
+func (m *QueryDelegateKeysByValidatorAddressRequest) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.ValidatorAddress)
+	if l > 0 {
+		n += 1 + l + sovQuery(uint64(l))
+	}
+	return n
+}
+
+func (m *QueryDelegateKeysByValidatorAddressResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = m.Addresses.Size()
+	n += 1 + l + sovQuery(uint64(l))
+	return n
+}
+
+func (m *QueryDelegateKeysByJudgeAddressRequest) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.JudgeAddress)
+	if l > 0 {
+		n += 1 + l + sovQuery(uint64(l))
+	}
+	return n
+}
+
+func (m *QueryDelegateKeysByJudgeAddressResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = m.Addresses.Size()
+	n += 1 + l + sovQuery(uint64(l))
+	return n
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.BtcSignerAddress)
+	if l > 0 {
+		n += 1 + l + sovQuery(uint64(l))
+	}
+	return n
+}
+
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = m.Addresses.Size()
+	n += 1 + l + sovQuery(uint64(l))
+	return n
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressRequest) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = len(m.ZkOracleAddress)
+	if l > 0 {
+		n += 1 + l + sovQuery(uint64(l))
+	}
+	return n
+}
+
+func (m *QueryDelegateKeysByZkOracleAddressResponse) Size() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	l = m.Addresses.Size()
+	n += 1 + l + sovQuery(uint64(l))
 	return n
 }
 
@@ -1688,6 +2592,666 @@ func (m *QueryDelegateKeysAllResponse) Unmarshal(dAtA []byte) error {
 			}
 			m.Addresses = append(m.Addresses, MsgSetDelegateAddresses{})
 			if err := m.Addresses[len(m.Addresses)-1].Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByValidatorAddressRequest) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByValidatorAddressRequest: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByValidatorAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ValidatorAddress", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ValidatorAddress = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByValidatorAddressResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByValidatorAddressResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByValidatorAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Addresses", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if err := m.Addresses.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByJudgeAddressRequest) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByJudgeAddressRequest: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByJudgeAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JudgeAddress", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.JudgeAddress = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByJudgeAddressResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByJudgeAddressResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByJudgeAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Addresses", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if err := m.Addresses.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByBtcSignerAddressRequest) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByBtcSignerAddressRequest: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByBtcSignerAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field BtcSignerAddress", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.BtcSignerAddress = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByBtcSignerAddressResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByBtcSignerAddressResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByBtcSignerAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Addresses", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if err := m.Addresses.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByZkOracleAddressRequest) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByZkOracleAddressRequest: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByZkOracleAddressRequest: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ZkOracleAddress", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ZkOracleAddress = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := skipQuery(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *QueryDelegateKeysByZkOracleAddressResponse) Unmarshal(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return ErrIntOverflowQuery
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: QueryDelegateKeysByZkOracleAddressResponse: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: QueryDelegateKeysByZkOracleAddressResponse: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Addresses", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return ErrIntOverflowQuery
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return ErrInvalidLengthQuery
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return ErrInvalidLengthQuery
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if err := m.Addresses.Unmarshal(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
 			iNdEx = postIndex

@@ -20,8 +20,17 @@ const (
 var ParamsKey = collections.NewPrefix("p_nyks")
 
 var (
-	// KeyOrchestratorAddress indexes the validator keys for an orchestrator
+	// KeyOrchestratorAddress indexes orchestrator -> validator
 	KeyOrchestratorAddress = HashString("KeyOrchestratorAddress")
+
+	// KeyBtcSignerAddress indexes btc signer -> validator
+	KeyBtcSignerAddress = HashString("KeyBtcSignerAddress")
+
+	// KeyJudgeAddress indexes judge -> validator
+	KeyJudgeAddress = HashString("KeyJudgeAddress")
+
+	// KeyRelayerAddress indexes relayer -> validator
+	KeyRelayerAddress = HashString("KeyRelayerAddress")
 
 	// BtcPublicKeyByValidatorKey indexes cosmos validator account addresses
 	BtcPublicKeyByValidatorKey = HashString("BtcPublicKeyValidatorKey")
@@ -54,6 +63,18 @@ func GetValidatorKey(val sdk.ValAddress) []byte {
 // GetOrchestratorAddressKey returns key for orchestrator address mapping
 func GetOrchestratorAddressKey(orc sdk.AccAddress) []byte {
 	return AppendBytes(KeyOrchestratorAddress, orc.Bytes())
+}
+
+func GetBtcSignerAddressKey(addr sdk.AccAddress) []byte {
+	return AppendBytes(KeyBtcSignerAddress, addr.Bytes())
+}
+
+func GetJudgeAddressKey(addr sdk.AccAddress) []byte {
+	return AppendBytes(KeyJudgeAddress, addr.Bytes())
+}
+
+func GetRelayerAddressKey(addr sdk.AccAddress) []byte {
+	return AppendBytes(KeyRelayerAddress, addr.Bytes())
 }
 
 // GetBtcPublicKeyByValidatorKey returns key for BTC public key by validator

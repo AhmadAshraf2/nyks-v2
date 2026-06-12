@@ -31,6 +31,26 @@ service Query {
   rpc DelegateKeysAll(QueryDelegateKeysAllRequest) returns (QueryDelegateKeysAllResponse) {
     option (google.api.http).get = "/twilight-project/nyks/forks/delegate_keys_all";
   }
+
+  // DelegateKeysByValidatorAddress queries delegate keys by validator address.
+  rpc DelegateKeysByValidatorAddress(QueryDelegateKeysByValidatorAddressRequest) returns (QueryDelegateKeysByValidatorAddressResponse) {
+    option (google.api.http).get = "/twilight-project/nyks/forks/delegate_keys_by_validator_address/{validatorAddress}";
+  }
+
+  // DelegateKeysByJudgeAddress queries delegate keys by judge address.
+  rpc DelegateKeysByJudgeAddress(QueryDelegateKeysByJudgeAddressRequest) returns (QueryDelegateKeysByJudgeAddressResponse) {
+    option (google.api.http).get = "/twilight-project/nyks/forks/delegate_keys_by_judge_address/{judgeAddress}";
+  }
+
+  // DelegateKeysByBtcSignerAddress queries delegate keys by btc signer address.
+  rpc DelegateKeysByBtcSignerAddress(QueryDelegateKeysByBtcSignerAddressRequest) returns (QueryDelegateKeysByBtcSignerAddressResponse) {
+    option (google.api.http).get = "/twilight-project/nyks/forks/delegate_keys_by_btc_signer_address/{btcSignerAddress}";
+  }
+
+  // DelegateKeysByZkOracleAddress queries delegate keys by zk oracle address.
+  rpc DelegateKeysByZkOracleAddress(QueryDelegateKeysByZkOracleAddressRequest) returns (QueryDelegateKeysByZkOracleAddressResponse) {
+    option (google.api.http).get = "/twilight-project/nyks/forks/delegate_keys_by_zk_oracle_address/{zkOracleAddress}";
+  }
 }
 
 // QueryParamsRequest is request type for the Query/Params RPC method.
@@ -67,4 +87,36 @@ message QueryDelegateKeysAllRequest {}
 
 message QueryDelegateKeysAllResponse {
   repeated MsgSetDelegateAddresses addresses = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryDelegateKeysByValidatorAddressRequest {
+  string validatorAddress = 1;
+}
+
+message QueryDelegateKeysByValidatorAddressResponse {
+  MsgSetDelegateAddresses addresses = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryDelegateKeysByJudgeAddressRequest {
+  string judgeAddress = 1;
+}
+
+message QueryDelegateKeysByJudgeAddressResponse {
+  MsgSetDelegateAddresses addresses = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryDelegateKeysByBtcSignerAddressRequest {
+  string btcSignerAddress = 1;
+}
+
+message QueryDelegateKeysByBtcSignerAddressResponse {
+  MsgSetDelegateAddresses addresses = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryDelegateKeysByZkOracleAddressRequest {
+  string zkOracleAddress = 1;
+}
+
+message QueryDelegateKeysByZkOracleAddressResponse {
+  MsgSetDelegateAddresses addresses = 1 [(gogoproto.nullable) = false];
 }

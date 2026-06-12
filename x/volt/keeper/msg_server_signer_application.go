@@ -17,6 +17,12 @@ func (k msgServer) SignerApplication(goCtx context.Context, msg *types.MsgSigner
 		return nil, types.ErrInvalid.Wrap("invalid signer address")
 	}
 
+	valAddr := sdk.ValAddress(signerAddress)
+	validator, err := k.StakingKeeper.GetValidator(ctx, valAddr)
+	if err != nil || !validator.IsBonded() {
+		return nil, types.ErrInvalid.Wrap("signer must be a bonded validator")
+	}
+
 	feeAmount := sdk.NewCoin("nyks", math.NewIntFromUint64(msg.ApplicationFee))
 
 	// Get fragment with the id

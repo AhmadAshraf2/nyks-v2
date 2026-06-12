@@ -12,17 +12,6 @@ import (
 func (k msgServer) SetDelegateAddresses(goCtx context.Context, msg *types.MsgSetDelegateAddresses) (*types.MsgSetDelegateAddressesResponse, error) {
 	ctx := sdk.UnwrapSDKContext(goCtx)
 
-	btcOracleAdd, err := sdk.AccAddressFromBech32(msg.BtcOracleAddress)
-	if err != nil {
-		return nil, types.ErrInvalid.Wrap("btc oracle address is not in valid format")
-	}
-
-	// check if this btc oracle address is already registered
-	_, found := k.GetDelegateAddresses(ctx, btcOracleAdd)
-	if found {
-		return nil, types.ErrInvalid.Wrap("btc oracle address is already registered")
-	}
-
 	val, err := sdk.ValAddressFromBech32(msg.ValidatorAddress)
 	if err != nil {
 		return nil, types.ErrInvalid.Wrap(err.Error())
@@ -33,7 +22,30 @@ func (k msgServer) SetDelegateAddresses(goCtx context.Context, msg *types.MsgSet
 		return nil, stakingtypes.ErrNoValidatorFound.Wrap(val.String())
 	}
 
-	// set delegate addresses
+	// Validate and check uniqueness for each non-empty hot key address
+	hotKeys := []struct {
+		addr string
+		name string
+	}{
+		{msg.BtcOracleAddress, "btc oracle"},
+		{msg.BtcSignerAddress, "btc signer"},
+		{msg.JudgeAddress, "judge"},
+		{msg.ZkOracleAddress, "zk oracle"},
+	}
+
+	for _, hk := range hotKeys {
+		if hk.addr == "" {
+			continue
+		}
+		accAddr, err := sdk.AccAddressFromBech32(hk.addr)
+		if err != nil {
+			return nil, types.ErrInvalid.Wrapf("%s address is not in valid format", hk.name)
+		}
+		if k.isHotKeyTakenByOther(ctx, accAddr, val) {
+			return nil, types.ErrDuplicateHotKey.Wrapf("%s address is already registered to a different validator", hk.name)
+		}
+	}
+
 	err = k.Keeper.SetDelegateAddresses(ctx, msg)
 	if err != nil {
 		return nil, err

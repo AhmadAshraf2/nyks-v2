@@ -28,6 +28,8 @@ type Keeper struct {
 	accountKeeper types.AccountKeeper
 	BankKeeper    types.BankKeeper
 	BridgeKeeper  types.BridgeKeeper
+	StakingKeeper types.StakingKeeper
+	NyksKeeper    types.NyksKeeper
 }
 
 func NewKeeper(
@@ -38,6 +40,7 @@ func NewKeeper(
 	accountKeeper types.AccountKeeper,
 	bankKeeper types.BankKeeper,
 	bridgeKeeper types.BridgeKeeper,
+	stakingKeeper types.StakingKeeper,
 ) Keeper {
 	if _, err := addressCodec.BytesToString(authority); err != nil {
 		panic(fmt.Sprintf("invalid authority address %s: %s", authority, err))
@@ -53,6 +56,7 @@ func NewKeeper(
 		accountKeeper: accountKeeper,
 		BankKeeper:    bankKeeper,
 		BridgeKeeper:  bridgeKeeper,
+		StakingKeeper: stakingKeeper,
 
 		Params: collections.NewItem(sb, types.ParamsKey, "params", codec.CollValue[types.Params](cdc)),
 	}

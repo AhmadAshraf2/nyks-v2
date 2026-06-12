@@ -27,9 +27,9 @@ func (k msgServer) ProposeSweepAddress(goCtx context.Context, msg *types.MsgProp
 		return nil, types.ErrDuplicate.Wrap("A similar proposeSweepAddress already exists!")
 	}
 
-	found := k.CheckJudgeValidatorInSet(ctx, judgeAddress)
-	if !found {
-		return nil, types.ErrJudgeValidatorNotFound.Wrap("Could not check judge validator inset")
+	_, errJudge := k.NyksKeeper.CheckJudgeValidatorInSet(ctx, msg.JudgeAddress)
+	if errJudge != nil {
+		return nil, types.ErrJudgeValidatorNotFound.Wrapf("judge validation failed: %s", errJudge)
 	}
 
 	lockStatus := k.IsProposeSweepAddressLocked(ctx)

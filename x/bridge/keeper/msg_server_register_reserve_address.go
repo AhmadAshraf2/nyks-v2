@@ -17,9 +17,9 @@ func (k msgServer) RegisterReserveAddress(goCtx context.Context, msg *types.MsgR
 		return nil, types.ErrInvalid.Wrap(e1.Error())
 	}
 
-	found := k.CheckJudgeValidatorInSet(ctx, judgeAddress)
-	if !found {
-		return nil, types.ErrJudgeValidatorNotFound.Wrap("Could not check judge validator inset")
+	_, errJudge := k.NyksKeeper.CheckJudgeValidatorInSet(ctx, msg.JudgeAddress)
+	if errJudge != nil {
+		return nil, types.ErrJudgeValidatorNotFound.Wrapf("judge validation failed: %s", errJudge)
 	}
 
 	reserveScript, e2 := types.NewBtcScript(msg.ReserveScript)

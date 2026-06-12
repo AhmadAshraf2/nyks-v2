@@ -22,9 +22,9 @@ func (k msgServer) BroadcastTxRefund(goCtx context.Context, msg *types.MsgBroadc
 		return nil, types.ErrDuplicate.Wrap("Duplicate broadcast refund request")
 	}
 
-	found := k.CheckJudgeValidatorInSet(ctx, judgeAddress)
-	if !found {
-		return nil, types.ErrJudgeValidatorNotFound.Wrap("Could not check judge validator inset")
+	_, errJudge := k.NyksKeeper.CheckJudgeValidatorInSet(ctx, msg.JudgeAddress)
+	if errJudge != nil {
+		return nil, types.ErrJudgeValidatorNotFound.Wrapf("judge validation failed: %s", errJudge)
 	}
 
 	errSet := k.SetBtcBroadcastTxRefundMsg(ctx, msg.ReserveId, msg.RoundId, judgeAddress, msg.SignedRefundTx)

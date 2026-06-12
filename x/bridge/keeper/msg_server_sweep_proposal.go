@@ -23,7 +23,7 @@ func (k msgServer) SweepProposal(goCtx context.Context, msg *types.MsgSweepPropo
 		return nil, fmt.Errorf("could not check Any value: %w", err)
 	}
 
-	valAddr, err := k.NyksKeeper.CheckOrchestratorValidatorInSet(ctx, msg.OracleAddress)
+	valAddr, err := k.NyksKeeper.CheckOrchestratorValidatorInSet(ctx, msg.BtcOracleAddress)
 	if err != nil {
 		return nil, fmt.Errorf("could not check orchestrator validator inset: %w", err)
 	}

@@ -10,6 +10,7 @@ import (
 	authkeeper "github.com/cosmos/cosmos-sdk/x/auth/keeper"
 	authtypes "github.com/cosmos/cosmos-sdk/x/auth/types"
 	bankkeeper "github.com/cosmos/cosmos-sdk/x/bank/keeper"
+	stakingkeeper "github.com/cosmos/cosmos-sdk/x/staking/keeper"
 
 	"twilight-project/nyks/x/volt/keeper"
 	"twilight-project/nyks/x/volt/types"
@@ -36,6 +37,7 @@ type ModuleInputs struct {
 
 	AccountKeeper authkeeper.AccountKeeper
 	BankKeeper    bankkeeper.Keeper
+	StakingKeeper *stakingkeeper.Keeper
 }
 
 type ModuleOutputs struct {
@@ -58,6 +60,7 @@ func ProvideModule(in ModuleInputs) ModuleOutputs {
 		in.AccountKeeper,
 		in.BankKeeper,
 		nil, // BridgeKeeper - set after initialization due to circular dependency
+		in.StakingKeeper,
 	)
 	m := NewAppModule(in.Cdc, k, in.AccountKeeper, in.BankKeeper)
 

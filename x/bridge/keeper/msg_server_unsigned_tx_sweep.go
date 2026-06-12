@@ -22,9 +22,9 @@ func (k msgServer) UnsignedTxSweep(goCtx context.Context, msg *types.MsgUnsigned
 		return nil, types.ErrDuplicate.Wrap("A similar unsignedTxSweep already exists!")
 	}
 
-	found := k.CheckJudgeValidatorInSet(ctx, judgeAddress)
-	if !found {
-		return nil, types.ErrJudgeValidatorNotFound.Wrap("Could not check judge validator inset")
+	_, errJudge := k.NyksKeeper.CheckJudgeValidatorInSet(ctx, msg.JudgeAddress)
+	if errJudge != nil {
+		return nil, types.ErrJudgeValidatorNotFound.Wrapf("judge validation failed: %s", errJudge)
 	}
 
 	_, errRes := k.VoltKeeper.GetBtcReserve(ctx, msg.ReserveId)

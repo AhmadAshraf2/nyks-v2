@@ -12,20 +12,26 @@ import (
 func (k msgServer) AcceptSigners(goCtx context.Context, msg *types.MsgAcceptSigners) (*types.MsgAcceptSignersResponse, error) {
 	ctx := sdk.UnwrapSDKContext(goCtx)
 
-	// Retrieve the fragment from the store
+	valAddr, err := sdk.ValAddressFromBech32(msg.ValidatorAddress)
+	if err != nil {
+		return nil, types.ErrInvalid.Wrap("invalid validator address")
+	}
+
+	delegateKeys, found := k.Keeper.NyksKeeper.GetDelegateAddressesByValidator(ctx, valAddr)
+	if !found || delegateKeys.JudgeAddress == "" {
+		return nil, types.ErrInvalid.Wrap("validator has no registered judge address; call SetDelegateAddresses first")
+	}
+
 	fragment, found := k.Keeper.GetFragment(ctx, msg.FragmentId)
 	if !found {
 		return nil, types.ErrFragmentNotFound.Wrapf("fragment %d not found", msg.FragmentId)
 	}
 
-	// Check if signer of the message is the judge of the fragment
-	if fragment.JudgeAddress != msg.JudgeAddress {
-		return nil, types.ErrJudgeMismatch.Wrapf("signer %s is not the judge of fragment %d", msg.JudgeAddress, msg.FragmentId)
+	if fragment.JudgeAddress != delegateKeys.JudgeAddress {
+		return nil, types.ErrJudgeMismatch.Wrapf("validator's judge %s does not own fragment %d (judge: %s)", delegateKeys.JudgeAddress, msg.FragmentId, fragment.JudgeAddress)
 	}
 
-	// Add each signer application to the fragment
 	for _, applicationId := range msg.SignerApplicationIds {
-		// Check if the fragment already has the maximum number of signers
 		if len(fragment.Signers) >= int(types.MaxSignersPerFragment) {
 			return nil, types.ErrMaxSignersReached.Wrapf("A fragment can not have more than %d signers", types.MaxSignersPerFragment)
 		}
@@ -35,7 +41,6 @@ func (k msgServer) AcceptSigners(goCtx context.Context, msg *types.MsgAcceptSign
 			return nil, types.ErrApplicationNotFound.Wrapf("signer application %d not found", applicationId)
 		}
 
-		// check this signer already exists in any of the fragments
 		exists := k.GetExistingSignerInFragments(ctx, application.SignerAddress)
 		if exists {
 			return nil, types.ErrSignerAlreadyExists.Wrapf("signer %s already exists in one of the fragments", application.SignerAddress)
@@ -52,20 +57,17 @@ func (k msgServer) AcceptSigners(goCtx context.Context, msg *types.MsgAcceptSign
 
 		fragment.Signers = append(fragment.Signers, newSigner)
 
-		// Return the signer application fee to the signer address from module account
 		err := k.ReturnSignerApplicationFee(ctx, application.SignerAddress, application.ApplicationFee)
 		if err != nil {
 			return nil, types.ErrCouldNotReturnSignerApplicationFee.Wrap(fmt.Sprint(application.SignerAddress))
 		}
 	}
 
-	// Check if the fragment now has the maximum number of signers and update the status
 	if len(fragment.Signers) == int(types.MaxSignersPerFragment) {
 		fragment.FragmentStatus = true
 	}
 
-	// Save the updated fragment back to the store
-	err := k.Keeper.SetFragment(ctx, fragment)
+	err = k.Keeper.SetFragment(ctx, fragment)
 	if err != nil {
 		return nil, types.ErrCouldNotSetFragment.Wrap(fmt.Sprint(msg.FragmentId))
 	}
@@ -74,7 +76,7 @@ func (k msgServer) AcceptSigners(goCtx context.Context, msg *types.MsgAcceptSign
 		&types.EventAcceptSigners{
 			Message:      "MsgAcceptSigners",
 			FragmentId:   msg.FragmentId,
-			JudgeAddress: msg.JudgeAddress,
+			JudgeAddress: delegateKeys.JudgeAddress,
 		},
 	)
 	return &types.MsgAcceptSignersResponse{}, nil

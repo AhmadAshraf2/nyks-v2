@@ -16,6 +16,11 @@ func (k msgServer) SignRefund(goCtx context.Context, msg *types.MsgSignRefund) (
 		return nil, types.ErrInvalid.Wrap(e1.Error())
 	}
 
+	_, err := k.NyksKeeper.CheckBtcSignerValidatorInSet(ctx, msg.SignerAddress)
+	if err != nil {
+		return nil, types.ErrInvalid.Wrapf("signer not registered as btc signer for a bonded validator: %s", err)
+	}
+
 	refundSigValid := types.ValidateSignatures(msg.RefundSignature)
 	if !refundSigValid {
 		return nil, types.ErrInvalid.Wrap("invalid refund signature")
@@ -26,7 +31,7 @@ func (k msgServer) SignRefund(goCtx context.Context, msg *types.MsgSignRefund) (
 		return nil, types.ErrDuplicate.Wrap("Duplicate Refund Request")
 	}
 
-	err := k.SetBtcSignRefundMsg(ctx, signerAddress, msg.ReserveId, msg.RoundId, msg.SignerPublicKey, msg.RefundSignature)
+	err = k.SetBtcSignRefundMsg(ctx, signerAddress, msg.ReserveId, msg.RoundId, msg.SignerPublicKey, msg.RefundSignature)
 	if err != nil {
 		return nil, err
 	}

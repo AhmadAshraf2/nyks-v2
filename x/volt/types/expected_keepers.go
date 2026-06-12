@@ -5,6 +5,9 @@ import (
 
 	"cosmossdk.io/core/address"
 	sdk "github.com/cosmos/cosmos-sdk/types"
+	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
+
+	forkstypes "twilight-project/nyks/x/forks/types"
 )
 
 // AccountKeeper defines the expected interface for the Auth module.
@@ -27,4 +30,14 @@ type BankKeeper interface {
 // BridgeKeeper defines the expected interface for the bridge module.
 type BridgeKeeper interface {
 	CheckandConfirmUserDeposit(ctx context.Context, twilightAddress sdk.AccAddress) error
+}
+
+// StakingKeeper defines the expected interface for the staking module.
+type StakingKeeper interface {
+	GetValidator(ctx context.Context, addr sdk.ValAddress) (stakingtypes.Validator, error)
+}
+
+// NyksKeeper defines the expected interface for the forks module (delegate key lookups).
+type NyksKeeper interface {
+	GetDelegateAddressesByValidator(ctx sdk.Context, val sdk.ValAddress) (*forkstypes.MsgSetDelegateAddresses, bool)
 }

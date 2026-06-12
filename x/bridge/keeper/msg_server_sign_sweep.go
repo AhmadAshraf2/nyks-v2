@@ -16,6 +16,11 @@ func (k msgServer) SignSweep(goCtx context.Context, msg *types.MsgSignSweep) (*t
 		return nil, types.ErrInvalid.Wrap(e1.Error())
 	}
 
+	_, err := k.NyksKeeper.CheckBtcSignerValidatorInSet(ctx, msg.SignerAddress)
+	if err != nil {
+		return nil, types.ErrInvalid.Wrapf("signer not registered as btc signer for a bonded validator: %s", err)
+	}
+
 	sweepSigValid := types.ValidateSignatures(msg.SweepSignature)
 	if !sweepSigValid {
 		return nil, types.ErrInvalid.Wrap("invalid sweep signature")
@@ -26,7 +31,7 @@ func (k msgServer) SignSweep(goCtx context.Context, msg *types.MsgSignSweep) (*t
 		return nil, types.ErrDuplicate.Wrap("Duplicate sweep Request")
 	}
 
-	err := k.SetBtcSignSweepMsg(ctx, signerAddress, msg.ReserveId, msg.RoundId, msg.SignerPublicKey, msg.SweepSignature)
+	err = k.SetBtcSignSweepMsg(ctx, signerAddress, msg.ReserveId, msg.RoundId, msg.SignerPublicKey, msg.SweepSignature)
 	if err != nil {
 		return nil, err
 	}

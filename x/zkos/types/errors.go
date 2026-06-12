@@ -21,4 +21,5 @@ var (
 	ErrInvalidInput                      = errors.Register(ModuleName, 11, "invalid input")
 	ErrBankBalanceNotEqualReserveBalance = errors.Register(ModuleName, 12, "bank balance not equal to reserve balance")
 	ErrDuplicateQqAccount                = errors.Register(ModuleName, 13, "duplicate qq account")
+	ErrRelayerValidatorNotFound          = errors.Register(ModuleName, 14, "relayer not registered to a bonded validator")
 )

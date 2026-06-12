@@ -49,10 +49,11 @@ message MsgSignerApplicationResponse {
 }
 
 message MsgAcceptSigners {
-  option (cosmos.msg.v1.signer) = "judgeAddress";
+  option (cosmos.msg.v1.signer) = "validatorAddress";
   uint64 fragmentId                    = 1;
   repeated uint64 signerApplicationIds = 2;
   string judgeAddress                  = 3;
+  string validatorAddress              = 4 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
 }
 message MsgAcceptSignersResponse {}
 

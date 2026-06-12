@@ -27,11 +27,13 @@ message MsgUpdateParams {
 message MsgUpdateParamsResponse {}
 
 message MsgSetDelegateAddresses {
-  option (cosmos.msg.v1.signer) = "btcOracleAddress";
-  string validatorAddress = 1;
+  option (cosmos.msg.v1.signer) = "validatorAddress";
+  string validatorAddress = 1 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
   string btcOracleAddress = 2;
   string btcPublicKey = 3;
   string zkOracleAddress = 4;
+  string judgeAddress = 5;
+  string btcSignerAddress = 6;
 }
 message MsgSetDelegateAddressesResponse {
   uint64 id = 1;

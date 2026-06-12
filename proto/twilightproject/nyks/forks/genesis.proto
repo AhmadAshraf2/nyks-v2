@@ -4,6 +4,7 @@ package twilightproject.nyks.forks;
 import "amino/amino.proto";
 import "gogoproto/gogo.proto";
 import "twilightproject/nyks/forks/params.proto";
+import "twilightproject/nyks/forks/tx.proto";
 
 option go_package = "twilight-project/nyks/x/forks/types";
 
@@ -14,4 +15,5 @@ message GenesisState {
     (gogoproto.nullable) = false,
     (amino.dont_omitempty) = true
   ];
+  repeated MsgSetDelegateAddresses delegate_addresses = 2 [(gogoproto.nullable) = false];
 }

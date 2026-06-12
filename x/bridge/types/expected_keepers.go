@@ -24,6 +24,10 @@ type BankKeeper interface {
 
 type NyksKeeper interface {
 	CheckOrchestratorValidatorInSet(ctx context.Context, orchestrator string) (sdk.ValAddress, error)
+	CheckBtcSignerValidatorInSet(ctx context.Context, signerAddress string) (sdk.ValAddress, error)
+	CheckJudgeValidatorInSet(ctx context.Context, judgeAddress string) (sdk.ValAddress, error)
+	GetDelegateAddressesByValidator(ctx sdk.Context, val sdk.ValAddress) (*forkstypes.MsgSetDelegateAddresses, bool)
+	GetAllDelegateAddresses(ctx sdk.Context) ([]forkstypes.MsgSetDelegateAddresses, error)
 	ClaimHandlerCommon(ctx sdk.Context, msgAny *codectypes.Any, valAddr sdk.ValAddress, msg forkstypes.BtcProposal) error
 }
 

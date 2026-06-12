@@ -12,18 +12,7 @@ import (
 func (k msgServer) BootstrapFragment(goCtx context.Context, msg *types.MsgBootstrapFragment) (*types.MsgBootstrapFragmentResponse, error) {
 	ctx := sdk.UnwrapSDKContext(goCtx)
 
-	judgeAddr, e := sdk.AccAddressFromBech32(msg.JudgeAddress)
-	if e != nil {
-		return nil, types.ErrInvalid.Wrap(e.Error())
-	}
-
-	// If validatorAddress is empty, derive it from judgeAddress (same as old chain --from behavior)
-	validatorAddress := msg.ValidatorAddress
-	if validatorAddress == "" {
-		validatorAddress = sdk.ValAddress(judgeAddr).String()
-	}
-
-	valAddr, err := sdk.ValAddressFromBech32(validatorAddress)
+	valAddr, err := sdk.ValAddressFromBech32(msg.ValidatorAddress)
 	if err != nil {
 		return nil, types.ErrInvalid.Wrap("invalid validator address")
 	}
@@ -33,19 +22,20 @@ func (k msgServer) BootstrapFragment(goCtx context.Context, msg *types.MsgBootst
 		return nil, types.ErrInvalid.Wrap("validator not found")
 	}
 
-	address, _ := k.GetJudgeAddressForValidatorAddress(ctx, valAddr)
-	if address != nil {
-		return nil, types.ErrInvalid.Wrap("validator already has judge address")
+	// Look up the validator's registered judge address from centralized delegate keys
+	delegateKeys, found := k.NyksKeeper.GetDelegateAddressesByValidator(ctx, valAddr)
+	if !found || delegateKeys.JudgeAddress == "" {
+		return nil, types.ErrInvalid.Wrap("validator has no registered judge address; call SetDelegateAddresses first")
 	}
 
-	errSetting := k.SetJudgeAddressForValidatorAddress(ctx, judgeAddr, msg.NumOfSigners, msg.Threshold, msg.SignerApplicationFee, msg.ArbitraryData, valAddr)
-	if errSetting != nil {
-		return nil, errSetting
+	judgeAddr, err := sdk.AccAddressFromBech32(delegateKeys.JudgeAddress)
+	if err != nil {
+		return nil, types.ErrInvalid.Wrap("stored judge address is invalid")
 	}
 
-	fragmentId, errSettingRes := k.VoltKeeper.RegisterNewFragment(ctx, judgeAddr, msg.Threshold, msg.SignerApplicationFee, msg.NumOfSigners, msg.FragmentFeeBips, msg.ArbitraryData)
-	if errSettingRes != nil {
-		return nil, errSettingRes
+	fragmentId, err := k.VoltKeeper.RegisterNewFragment(ctx, judgeAddr, msg.Threshold, msg.SignerApplicationFee, msg.NumOfSigners, msg.FragmentFeeBips, msg.ArbitraryData)
+	if err != nil {
+		return nil, err
 	}
 
 	ctx.EventManager().EmitTypedEvent(
@@ -57,5 +47,5 @@ func (k msgServer) BootstrapFragment(goCtx context.Context, msg *types.MsgBootst
 		},
 	)
 
-	return &types.MsgBootstrapFragmentResponse{FragmentId: strconv.FormatUint(fragmentId, 10), JudgeAddress: msg.JudgeAddress}, nil
+	return &types.MsgBootstrapFragmentResponse{FragmentId: strconv.FormatUint(fragmentId, 10), JudgeAddress: judgeAddr.String()}, nil
 }

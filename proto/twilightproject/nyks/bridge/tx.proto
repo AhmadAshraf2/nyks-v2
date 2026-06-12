@@ -43,13 +43,13 @@ message MsgUpdateParams {
 message MsgUpdateParamsResponse {}
 
 message MsgConfirmBtcDeposit {
-  option (cosmos.msg.v1.signer) = "oracleAddress";
+  option (cosmos.msg.v1.signer) = "btcOracleAddress";
   string reserveAddress         = 1;
   uint64 depositAmount          = 2;
   uint64 height                 = 3;
   string hash                   = 4;
   string twilightDepositAddress = 5;
-  string oracleAddress          = 7;
+  string btcOracleAddress       = 7;
 }
 message MsgConfirmBtcDepositResponse {
   string twilightDepositAddress = 1;
@@ -77,14 +77,14 @@ message MsgRegisterReserveAddressResponse {
 }
 
 message MsgBootstrapFragment {
-  option (cosmos.msg.v1.signer) = "judgeAddress";
+  option (cosmos.msg.v1.signer) = "validatorAddress";
   string judgeAddress         = 1;
   uint64 numOfSigners         = 2;
   uint64 threshold            = 3;
   uint64 signerApplicationFee = 4;
   uint64 fragmentFeeBips      = 5;
   string arbitraryData        = 6;
-  string validatorAddress     = 7;
+  string validatorAddress     = 7 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
 }
 message MsgBootstrapFragmentResponse {
   string fragmentId    = 1;
@@ -203,7 +203,7 @@ message MsgBroadcastTxSweep {
 message MsgBroadcastTxSweepResponse {}
 
 message MsgSweepProposal {
-  option (cosmos.msg.v1.signer) = "oracleAddress";
+  option (cosmos.msg.v1.signer) = "btcOracleAddress";
   uint64 reserveId             = 1;
   string newReserveAddress     = 2;
   string judgeAddress          = 3;
@@ -212,7 +212,7 @@ message MsgSweepProposal {
   string btcTxHash             = 6;
   uint64 UnlockHeight          = 7;
   uint64 roundId               = 8;
-  string oracleAddress         = 9;
+  string btcOracleAddress      = 9;
 }
 message MsgSweepProposalResponse {}
 

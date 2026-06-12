@@ -16,7 +16,7 @@ var _ forkstypes.BtcProposal = &MsgConfirmBtcWithdraw{}
 // MsgConfirmBtcDeposit BtcProposal interface
 
 func (msg MsgConfirmBtcDeposit) GetProposarOrchestrator() sdk.AccAddress {
-	val, err := sdk.AccAddressFromBech32(msg.OracleAddress)
+	val, err := sdk.AccAddressFromBech32(msg.BtcOracleAddress)
 	if err != nil {
 		panic(err)
 	}
